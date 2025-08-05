@@ -1,0 +1,274 @@
+/* Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Styling for the body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f9d423 0%, #3a7bd5 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container for the to-do app */
+.container {
+    background: #fffbe6;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Animation for container appearance */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Styling for the heading */
+h1 {
+    text-align: center;
+    color: #3a7bd5;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 300;
+}
+
+/* Input and button container */
+.input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+/* Input field styling */
+#taskInputField {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #f9d423;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Focus effect for input */
+#taskInputField:focus {
+    border-color: #3a7bd5;
+    box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.1);
+}
+
+/* Button styling */
+#addTaskButton {
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #f9d423, #3a7bd5);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hover effect for button */
+#addTaskButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(58, 123, 213, 0.3);
+}
+
+/* Active state for button */
+#addTaskButton:active {
+    transform: translateY(0);
+}
+
+/* Styling for task statistics */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fffbe6;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #3a7bd5;
+}
+
+/* Individual stat item */
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Highlighted number in stats */
+.stat-number {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Task list styling */
+#taskListContainer {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* Task item styling */
+.taskItem {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #fffbe6;
+    border-radius: 8px;
+    border-left: 4px solid #3a7bd5;
+    transition: all 0.3s ease;
+    animation: taskSlideIn 0.3s ease-out;
+}
+
+/* Animation for task addition */
+@keyframes taskSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hover effect for task item */
+.taskItem:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for completed tasks */
+.taskItem.taskCompleted {
+    background: #e6f7ff;
+    border-left-color: #3a7bd5;
+    opacity: 0.8;
+}
+
+/* Checkbox styling */
+.taskCheckbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+/* Task text styling */
+.taskDescription {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+/* Styling for completed task text */
+.taskItem.taskCompleted .taskDescription {
+    text-decoration: line-through;
+    color: #666;
+}
+
+/* Delete button styling */
+.deleteTaskButton {
+    background: #f9d423;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hover effect for delete button */
+.deleteTaskButton:hover {
+    background: #f8c12d;
+    transform: scale(1.05);
+}
+
+/* Empty state styling */
+.emptyTaskState {
+    text-align: center;
+    padding: 40px 20px;
+    color: #3a7bd5;
+    font-style: italic;
+}
+
+/* Icon for empty state */
+.emptyTaskState::before {
+    content: "📝";
+    display: block;
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+/* Custom scrollbar styling */
+#taskListContainer::-webkit-scrollbar {
+    width: 6px;
+}
+
+#taskListContainer::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+#taskListContainer::-webkit-scrollbar-thumb {
+    background: #f9d423;
+    border-radius: 3px;
+}
+
+#taskListContainer::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Responsive design adjustments */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .input-container {
+        flex-direction: column;
+    }
+
+    #addTaskButton {
+        padding: 12px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
